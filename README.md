@@ -1,8 +1,20 @@
+# Skate 3 Recomp
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner.png">
   <source media="(prefers-color-scheme: light)" srcset="banner-light.png">
   <img alt="Skate 3 Native PC Recompilation" src="banner-light.png">
 </picture>
+
+## About this fork
+
+This is a development fork of [mchughalex/skate3recomp](https://github.com/mchughalex/skate3recomp). The [Windows icon change](https://github.com/mchughalex/skate3recomp/pull/209) applies icons at runtime without rewriting the executable. Upstream credited the contribution in [v2.1.0](https://github.com/mchughalex/skate3recomp/releases/tag/v2.1.0).
+
+[Windows branch](https://github.com/TRYINGTHINGSYO/skate3recomp/tree/fix/windows-icon-no-self-modification) · [Patch notes and testing](https://github.com/TRYINGTHINGSYO/skate3recomp-windows-hardening) · [Upstream releases](https://github.com/mchughalex/skate3recomp/releases)
+
+Use your own game files. For a Windows regression, include the build revision, operating system and steps to reproduce without sharing game data. The following project guide and performance observations are from upstream.
+
+## Upstream project guide
 
 An unofficial native recompilation of the Xbox 360 version of Skate 3, supporting Windows, Linux, and macOS.
 
