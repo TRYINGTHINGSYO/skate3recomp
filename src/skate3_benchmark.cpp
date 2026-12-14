@@ -590,6 +590,17 @@ std::string SanitizeFilename(const std::string& raw) {
   return out;
 }
 
+std::string CsvField(const std::string& value) {
+  if (value.find_first_of(",\"\r\n") == std::string::npos) return value;
+  std::string out = "\"";
+  for (char ch : value) {
+    if (ch == '"') out += '"';
+    out += ch;
+  }
+  out += '"';
+  return out;
+}
+
 std::string JsonEscape(const std::string& s) {
   std::string out;
   out.reserve(s.size() + 8);
@@ -1439,7 +1450,7 @@ void WriteRunOutputs(const BenchmarkScript& script, const std::string& run_id,
             fs.scene_index < script.scenes.size()
                 ? script.scenes[fs.scene_index].name
                 : "";
-        c << (fs.scene_index + 1) << "," << sname << "," << fs.frame_in_scene
+        c << (fs.scene_index + 1) << "," << CsvField(sname) << "," << fs.frame_in_scene
           << "," << fs.t << "," << fs.dt_ms << "," << fs.render_ms << ","
           << fs.items_ms << "," << fs.shadow_ms << "," << fs.scene_items << ","
           << fs.drawn_items << "," << fs.shadow_draws << "," << fs.cam_x << ","
